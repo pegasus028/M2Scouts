@@ -1,1 +1,867 @@
-<!doctype html><meta charset="utf-8"><title>Hand Signals Camp</title><p>Hand Signals Camp is being built. Back in a few minutes.</p>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand Signals Camp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1F5C3A; --green-d:#174A2E; --cream:#FFF8E7; --gold:#F2B705; --orange:#E4572E; --ink:#16181C;
+  --bg:#FFF8E7; --surface:#FFFFFF; --surface-2:#F6EBCB; --text:#16181C; --muted:#5A5F57;
+  --line:#E3D6AE; --brand:#1F5C3A; --on-brand:#FFF8E7; --accent:#F2B705; --on-accent:#16181C;
+  --warn:#E4572E; --warn-soft:#FBE3DC; --ok:#1F7A46; --ok-soft:#DDF1E3; --fig-bg:#FFF8E7;
+  --shadow:0 3px 0 rgba(22,24,28,.12); --head:#1F5C3A; --link:#1F5C3A;
+  --display:"Baloo 2","Nunito",ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --body:"Nunito",ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1D16; --surface:#1A2C22; --surface-2:#22382C; --text:#F6F0DE; --muted:#B5BDAF;
+  --line:#34503F; --brand:#1F5C3A; --on-brand:#FFF8E7; --accent:#F2B705; --on-accent:#16181C;
+  --warn:#FF7A55; --warn-soft:#4A2419; --ok:#6FD197; --ok-soft:#1D4630; --fig-bg:#FFF8E7;
+  --shadow:0 3px 0 rgba(0,0,0,.45); --head:#F2B705; --link:#8FE0AE;
+}}
+:root[data-theme="dark"]{
+  --bg:#0F1D16; --surface:#1A2C22; --surface-2:#22382C; --text:#F6F0DE; --muted:#B5BDAF;
+  --line:#34503F; --brand:#1F5C3A; --on-brand:#FFF8E7; --accent:#F2B705; --on-accent:#16181C;
+  --warn:#FF7A55; --warn-soft:#4A2419; --ok:#6FD197; --ok-soft:#1D4630; --fig-bg:#FFF8E7;
+  --shadow:0 3px 0 rgba(0,0,0,.45); --head:#F2B705; --link:#8FE0AE;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.45;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+p{margin:0}
+#hs-app{min-height:100vh;display:flex;flex-direction:column}
+.top{background:var(--brand);color:var(--on-brand);border-bottom:6px solid var(--accent)}
+.top-in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:4px 0;min-height:48px;text-align:left}
+.brand-badge{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:22px;flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
+.brand b{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:.2px;display:block;line-height:1}
+.brand small{font-size:12px;opacity:.85;letter-spacing:.6px;text-transform:uppercase}
+.top .sp{flex:1}
+.icon-btn{display:grid;place-items:center;min-width:48px;min-height:48px;border-radius:14px;border:2px solid rgba(255,248,231,.35);background:transparent;color:var(--on-brand);font-size:20px}
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:18px 16px 110px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:2px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+.nav button{flex:1;max-width:150px;min-height:60px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12.5px;font-weight:800;color:var(--muted);border-top:4px solid transparent;margin-top:-2px;padding:4px 2px}
+.nav button span{font-size:21px;line-height:1.1}
+.nav button[aria-current="page"]{color:var(--head);border-top-color:var(--accent)}
+.foot{text-align:center;font-size:13px;color:var(--muted);padding:18px 16px 4px}
+.btn{min-height:50px;padding:10px 20px;border-radius:16px;border:2px solid var(--ink);background:var(--surface);color:var(--text);font-weight:800;box-shadow:var(--shadow);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+:root[data-theme="dark"] .btn{border-color:var(--line)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{border-color:var(--line)}}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.primary,.btn.primary:hover{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.btn.gold{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.big{font-size:20px;min-height:58px;padding:12px 28px}
+button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.center{justify-content:center;text-align:center}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.fig{aspect-ratio:300/390;background:var(--fig-bg);border-radius:18px;overflow:hidden;display:block}
+.fig svg{display:block;width:100%;height:100%}
+.view-title{font-size:30px;font-weight:800;color:var(--head);margin-bottom:4px}
+.lead{color:var(--muted);margin-bottom:14px}
+
+/* home */
+.hero{display:grid;grid-template-columns:1fr;gap:14px;background:var(--brand);color:var(--on-brand);border-radius:26px;padding:20px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(34px,9vw,60px);font-weight:800;color:#FFF8E7}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{max-width:34em;color:#EDE6CF}
+.hero .rule-tag{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin-bottom:8px}
+.hero .fig{width:150px;justify-self:center;border:4px solid var(--accent)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.steps span{background:rgba(255,248,231,.14);border:2px dashed rgba(255,248,231,.5);border-radius:14px;padding:6px 12px;font-weight:800;font-size:15px}
+.tiles{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+.tile{display:flex;align-items:center;gap:14px;text-align:left;min-height:84px;padding:14px 16px;border-radius:22px;border:2px solid var(--line);background:var(--surface);box-shadow:var(--shadow);width:100%}
+.tile .ico{width:54px;height:54px;border-radius:16px;background:var(--surface-2);display:grid;place-items:center;font-size:28px;flex:none}
+.tile b{font-family:var(--display);font-size:22px;display:block;line-height:1.1;color:var(--head)}
+.tile small{color:var(--muted);font-size:14.5px;display:block}
+.tile .best{margin-left:auto;font-weight:800;font-size:13px;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:3px 10px;white-space:nowrap}
+@media(min-width:720px){.hero{grid-template-columns:1fr 190px;align-items:center;padding:30px}.hero .fig{width:190px}.tiles{grid-template-columns:1fr 1fr}}
+
+/* learn */
+.learn{display:grid;grid-template-columns:1fr;gap:16px}
+.learn .figwrap{position:relative;max-width:300px;width:100%;margin:0 auto}
+.num{position:absolute;left:-6px;top:-6px;width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--display);font-weight:800;font-size:28px;display:grid;place-items:center;border:3px solid var(--surface)}
+.learn h2{font-size:clamp(30px,7vw,44px);font-weight:800;color:var(--head)}
+.th{color:var(--muted);font-size:16px;margin:2px 0 12px}
+.fact{border-left:6px solid var(--brand);background:var(--surface-2);border-radius:0 14px 14px 0;padding:10px 14px;margin-bottom:10px}
+.fact.means{border-left-color:var(--accent)}
+.fact .kicker{display:block;margin-bottom:2px}
+.fact.means p{font-weight:800;font-size:19px}
+.note{display:flex;gap:10px;align-items:flex-start;padding:8px 2px}
+.note .tag{flex:none;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-top:2px}
+.note .tag.rem{background:var(--ok-soft);color:var(--ok)}
+.note .tag.watch{background:var(--warn-soft);color:var(--warn)}
+.dots{display:flex;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.dots button{width:40px;height:48px;border:0;background:none;display:grid;place-items:center;padding:0}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);display:block}
+.dots .seen i{background:var(--brand);border-color:var(--brand)}
+:root[data-theme="dark"] .dots .seen i{background:var(--ok);border-color:var(--ok)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dots .seen i{background:var(--ok);border-color:var(--ok)}}
+.dots .cur i{background:var(--accent);border-color:var(--accent);transform:scale(1.45)}
+.pn{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.pn .count{font-weight:800;color:var(--muted)}
+.tapnote{display:none;font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+@media(min-width:760px){.learn{grid-template-columns:300px 1fr;align-items:start}}
+
+/* quiz */
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-weight:800}
+.bar{flex:1;height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px;width:0}
+.pill{background:var(--surface-2);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:800;white-space:nowrap}
+.qtag{display:inline-block;background:var(--warn);color:#fff;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:6px}
+:root[data-theme="dark"] .qtag{color:#16181C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .qtag{color:#16181C}}
+.qprompt{font-family:var(--display);font-size:clamp(22px,5.4vw,30px);font-weight:700;line-height:1.15;margin-bottom:12px}
+.qgrid{display:grid;grid-template-columns:1fr;gap:16px}
+.qstem .fig{max-width:230px;margin:0 auto}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:0 auto}
+.pair div{position:relative}
+.lab{position:absolute;left:6px;top:6px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#FFF8E7;font-family:var(--display);font-weight:800;font-size:20px;display:grid;place-items:center;z-index:1}
+.opts{display:grid;gap:10px}
+.opt{min-height:56px;text-align:left;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--surface);font-weight:700;box-shadow:var(--shadow);position:relative;width:100%}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt.wrong{border-color:var(--warn);background:var(--warn-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right::after{content:"✓";position:absolute;right:12px;top:8px;font-weight:800;color:var(--ok);font-size:20px}
+.opt.wrong::after{content:"✗";position:absolute;right:12px;top:8px;font-weight:800;color:var(--warn);font-size:20px}
+.opt[disabled]{cursor:default}
+.opts.figs{grid-template-columns:1fr 1fr}
+.opts.figs .opt{padding:8px}
+.opts.figs .fig{max-width:150px;margin:0 auto}
+.fb{margin-top:12px;border-radius:16px;padding:12px 14px;border:2px dashed var(--line);background:var(--surface-2)}
+.fb.hint{border-color:var(--accent)}
+.fb.good{border-color:var(--ok);border-style:solid}
+.fb.bad{border-color:var(--warn);border-style:solid}
+.fb b{display:block}
+.stars{font-size:54px;letter-spacing:6px;line-height:1.1}
+.stars .off{opacity:.22;filter:grayscale(1)}
+.bigscore{font-family:var(--display);font-size:64px;font-weight:800;color:var(--head);line-height:1}
+@media(min-width:760px){.qgrid.split{grid-template-columns:260px 1fr;align-items:start}.opts.figs{grid-template-columns:repeat(4,1fr)}}
+
+/* speed */
+.speed .fig{max-width:230px;margin:0 auto 12px}
+.speed .opts{grid-template-columns:1fr 1fr}
+.speed .opt{text-align:center;font-size:17px;min-height:64px;padding:8px 10px}
+.speed .opt.right::after,.speed .opt.wrong::after{content:none}
+.timer i{background:var(--warn)}
+.streak{color:var(--warn)}
+@media(min-width:760px){.speed .inner{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:center}}
+
+/* leader */
+.leader .stage{background:var(--brand);border-radius:26px;padding:16px;text-align:center;color:#FFF8E7;border-bottom:8px solid var(--accent)}
+.leader .fig{height:clamp(240px,calc(100vh - 400px),640px);margin:0 auto;border:5px solid var(--accent);max-width:100%}
+.leader .name{min-height:92px;margin-top:10px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.leader .name h2{font-size:clamp(30px,6vw,64px);font-weight:800;color:var(--accent)}
+.leader .name p{font-size:clamp(16px,2.4vw,26px);color:#FFF8E7}
+.leader .name .q{font-family:var(--display);font-size:clamp(26px,5vw,52px);font-weight:800;color:#FFF8E7;opacity:.9}
+.leader .cd{height:12px;border-radius:999px;background:rgba(255,248,231,.2);overflow:hidden;margin-top:10px}
+.leader .cd i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(1)}
+.leader .ctrl{margin-top:14px;gap:10px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.seg button{min-width:52px;min-height:48px;border:0;background:none;font-weight:800;padding:0 12px}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.safety{margin-top:12px;text-align:center;font-size:15px;background:var(--warn-soft);border:2px solid var(--warn);border-radius:14px;padding:8px 12px}
+.ctrl-lab{font-weight:800;font-size:14px;color:var(--muted)}
+.is-fs{background:var(--bg);padding:16px;overflow:auto}
+.is-fs .fig{height:clamp(240px,calc(100vh - 330px),900px)}
+.leader .view-title{font-size:24px}.leader .lead{margin-bottom:8px;font-size:15px}
+
+/* whistle */
+.wlist{display:grid;gap:12px;grid-template-columns:1fr}
+.wcard{display:grid;grid-template-columns:1fr;gap:8px}
+.wcard h3{font-size:22px;color:var(--head)}
+.pat{display:flex;align-items:center;gap:7px;min-height:26px;flex-wrap:wrap}
+.pat .l{width:54px;height:12px;border-radius:999px;background:var(--warn)}
+.pat .s{width:12px;height:12px;border-radius:50%;background:var(--warn)}
+.pat .pre{width:54px;height:12px;border-radius:999px;border:2px dashed var(--muted)}
+.pat small{color:var(--muted);font-size:12.5px;font-weight:700}
+.wmeans{font-weight:800;font-size:18px}
+@media(min-width:760px){.wlist{grid-template-columns:1fr 1fr}}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#FFF8E7;border-radius:14px;padding:10px 16px;font-weight:700;font-size:15px;max-width:calc(100vw - 32px);z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.pop{animation:pop .28s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .tapnote{display:block}
+}
+</style>
+</head>
+<body>
+<div id="hs-app">
+  <header class="top"><div class="top-in">
+    <button class="brand" data-go="home" aria-label="Hand Signals Camp, home">
+      <span class="brand-badge" aria-hidden="true">✋</span>
+      <span><b>Hand Signals Camp</b><small>Girl Guides M2</small></span>
+    </button>
+    <span class="sp"></span>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark colours" title="Light / dark"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </div></header>
+  <main id="view" tabindex="-1"></main>
+  <nav class="nav" aria-label="Activities">
+    <button data-go="learn"><span aria-hidden="true">📖</span>Learn</button>
+    <button data-go="quiz"><span aria-hidden="true">🎯</span>Quiz</button>
+    <button data-go="speed"><span aria-hidden="true">⚡</span>Speed</button>
+    <button data-go="leader"><span aria-hidden="true">🙋‍♀️</span>Leader</button>
+    <button data-go="whistle"><span aria-hidden="true">📣</span>Whistle</button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="player" preload="none"></audio>
+</div>
+<script>
+/* Shared signal list + figure drawing for the M2 Girl Guides "Hand signals" lesson.
+   Works in the browser (window.HS) and in Node (module.exports). ONE source for deck, video and app. */
+(function (root) {
+  var SIGNALS = [
+    { id: 's1', n: 1, en: 'Ready / Stop', short: 'Ready', th: 'เตรียม คอยฟังคำสั่ง หรือ หยุด', view: 'front',
+      how: 'Right arm straight up above the head. Palm open, facing forward, fingers together.',
+      means: 'Stop what you are doing, stand still, be quiet and wait for the next order.',
+      say: 'Ready, or stop. The leader lifts her right arm straight up above her head. Her palm is open and faces forward, with the fingers together. It means: stop, stand still, be quiet, and wait for the next order.',
+      memory: 'One tall arm = one clear message: STOP and LOOK.', moving: false,
+      mistake: 'Do not keep walking or talking. Stop first, then look at the leader.' },
+    { id: 's2', n: 2, en: 'Assemble / Come back', short: 'Assemble', th: 'รวม หรือ กลับมา', view: 'front',
+      how: 'Right arm straight up, palm open and facing forward. The hand turns in a circle above the head.',
+      means: 'Everyone come to the leader and gather together.',
+      say: 'Assemble, or come back. The leader lifts her right arm straight up and turns her open hand in a circle above her head. It means: everyone, come to me and gather together.',
+      memory: 'The circle calls everyone in.', moving: true,
+      mistake: 'Do not mix it up with Ready. In Ready the hand is still. In Assemble the hand moves in a circle.' },
+    { id: 's3', n: 3, en: 'Form a line', short: 'Line', th: 'จัดแถวหน้ากระดาน', view: 'front',
+      how: 'Both arms out to the sides at shoulder height. Palms open, facing forward.',
+      means: 'Stand side by side in a line, facing the leader.',
+      say: 'Form a line. The leader holds both arms out to the sides at shoulder height, with open palms facing forward. It means: stand side by side in a line, facing the leader.',
+      memory: 'Her arms make the line you must make.', moving: false,
+      mistake: 'A line is side by side, not one behind another.' },
+    { id: 's4', n: 4, en: 'Form a column', short: 'Column', th: 'จัดแถวตอน', view: 'side',
+      how: 'Both arms straight out in front at shoulder height, parallel. Palms face each other.',
+      means: 'Stand one behind another in a column, in front of the leader.',
+      say: 'Form a column. The leader holds both arms straight out in front of her at shoulder height. The arms are parallel and the palms face each other. It means: stand one behind another in a column, in front of the leader.',
+      memory: 'Two arms like two rails: stand one behind another between the rails.', moving: false,
+      mistake: 'A column is one behind another, not side by side.' },
+    { id: 's5', n: 5, en: 'Move this way', short: 'Move', th: 'เคลื่อนที่ไปยังทิศที่ต้องการ', view: 'side',
+      how: 'The leader faces the direction to go. Right arm up above the head, then down to shoulder height, pointing that way.',
+      means: 'Move in the direction the leader is pointing.',
+      say: 'Move this way. The leader turns to face the direction she wants. She lifts her right arm above her head, then brings it down to shoulder height, pointing that way. It means: move in the direction the leader is pointing.',
+      memory: 'Up, then point: follow the arm.', moving: true,
+      mistake: 'Watch where her body faces as well as her arm.' },
+    { id: 's6', n: 6, en: 'Lie down / Take cover', short: 'Down', th: 'นอนลง หรือ เข้าที่กำบัง', view: 'side',
+      how: 'Right arm out in front at shoulder height, palm facing down. The arm goes down and up several times.',
+      means: 'Lie down, or get behind cover.',
+      say: 'Lie down, or take cover. The leader holds her right arm out in front at shoulder height, with the palm facing down. She moves the arm down and up several times. It means: lie down, or get behind cover.',
+      memory: 'Palm down pushes you down.', moving: true,
+      mistake: 'Palm DOWN = lie down. Palm UP = stand up.' },
+    { id: 's7', n: 7, en: 'Hurry up', short: 'Hurry', th: 'เร่งจังหวะ หรือ ทำให้เร็วขึ้น', view: 'front',
+      how: 'Right hand in a fist at the shoulder. The fist goes straight up and down several times.',
+      means: 'Go faster. Do it more quickly.',
+      say: 'Hurry up. The leader makes a fist with her right hand at her shoulder. She pushes the fist straight up and brings it down, several times. It means: go faster. Do it more quickly.',
+      memory: 'Fist up and down = speed up.', moving: true,
+      mistake: 'It is a FIST. An open hand straight up means Ready / Stop.' },
+    { id: 's8', n: 8, en: 'Stand up', short: 'Up', th: 'ลุกขึ้น', view: 'side',
+      how: 'Right arm out in front at shoulder height, palm facing up. The arm goes up and back down several times.',
+      means: 'Stand up again.',
+      say: 'Stand up. The leader holds her right arm out in front at shoulder height, with the palm facing up. She lifts the arm and brings it back down, several times. It means: stand up again.',
+      memory: 'Palm up lifts you up.', moving: true,
+      mistake: 'Palm UP = stand up. Palm DOWN = lie down.' }
+  ];
+  /* Whistle signals: bonus (verified against two Thai teacher sources, 30 Nov 2026). Signals w2-w5 follow one long blast first. */
+  var WHISTLE = [
+    { id: 'w1', pattern: '———', en: 'One long blast', means: 'Stop and listen for the next order.', th: 'หยุด คอยฟังคำสั่ง' },
+    { id: 'w2', pattern: '——— ———', en: 'Two long blasts', means: 'Carry on working, walking or moving.', th: 'ทำต่อไป เดินต่อไป' },
+    { id: 'w3', pattern: '• ——— • ———', en: 'One short, one long, again and again', means: 'Emergency. Danger.', th: 'เกิดเหตุ' },
+    { id: 'w4', pattern: '• • • ———', en: 'Three short, one long, again and again', means: 'Patrol leaders, come and get your orders.', th: 'เรียกนายหมู่มารับคำสั่ง' },
+    { id: 'w5', pattern: '• • • • • •', en: 'Many short blasts', means: 'Everyone assemble.', th: 'รวม ประชุม' }
+  ];
+
+  var C = { skin: '#F2C6A0', hair: '#1E1A1A', green: '#1F5C3A', greenD: '#174A2E', scarf: '#F2B705', bow: '#FFFFFF',
+            shoe: '#16181C', sock: '#FFFFFF', arrow: '#E4572E', line: '#16181C' };
+
+  function arm(pts, fist, palm) {
+    // pts = [[sx,sy],[ex,ey],[hx,hy]]; sleeve on first half of the upper arm
+    var s = pts[0], e = pts[1], h = pts[2];
+    var mx = (s[0] + e[0]) / 2, my = (s[1] + e[1]) / 2;
+    var o = '<path d="M' + s[0] + ' ' + s[1] + ' L' + e[0] + ' ' + e[1] + ' L' + h[0] + ' ' + h[1] + '" fill="none" stroke="' + C.skin + '" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>';
+    o += '<path d="M' + s[0] + ' ' + s[1] + ' L' + mx + ' ' + my + '" fill="none" stroke="' + C.green + '" stroke-width="19" stroke-linecap="round"/>';
+    if (fist) o += '<circle cx="' + h[0] + '" cy="' + h[1] + '" r="11" fill="' + C.skin + '" stroke="' + C.line + '" stroke-width="1.5"/>';
+    else {
+      // open hand: ellipse along the forearm direction (palm='flat' = thin, seen edge-on / palm down)
+      var ang = Math.atan2(h[1] - e[1], h[0] - e[0]) * 180 / Math.PI;
+      var rx = 14, ry = palm === 'flat' ? 5 : 9;
+      var cx = h[0] + Math.cos(ang * Math.PI / 180) * 8, cy = h[1] + Math.sin(ang * Math.PI / 180) * 8;
+      o += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(' + ang + ' ' + cx + ' ' + cy + ')" fill="' + C.skin + '" stroke="' + C.line + '" stroke-width="1.5"/>';
+    }
+    return o;
+  }
+  function arrow(d, dbl) {
+    return '<path d="' + d + '" fill="none" stroke="' + C.arrow + '" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"' + (dbl ? ' marker-start="url(#ah)"' : '') + '/>';
+  }
+  function bodyFront() {
+    return '<rect x="131" y="290" width="13" height="72" rx="6" fill="' + C.skin + '"/><rect x="156" y="290" width="13" height="72" rx="6" fill="' + C.skin + '"/>' +
+      '<rect x="129" y="338" width="17" height="26" rx="4" fill="' + C.sock + '" stroke="#ccc"/><rect x="154" y="338" width="17" height="26" rx="4" fill="' + C.sock + '" stroke="#ccc"/>' +
+      '<ellipse cx="136" cy="368" rx="14" ry="7" fill="' + C.shoe + '"/><ellipse cx="164" cy="368" rx="14" ry="7" fill="' + C.shoe + '"/>' +
+      '<path d="M116 212 L184 212 L200 296 L100 296 Z" fill="' + C.greenD + '"/>' +
+      '<path d="M112 112 Q150 100 188 112 L184 216 L116 216 Z" fill="' + C.green + '"/>' +
+      '<rect x="114" y="206" width="72" height="10" fill="#3B2A1A"/><rect x="143" y="204" width="14" height="14" rx="2" fill="#C9A227"/>' +
+      '<path d="M128 108 L150 150 L172 108 L160 104 L150 122 L140 104 Z" fill="' + C.scarf + '"/><circle cx="150" cy="150" r="5" fill="#8A5A00"/>' +
+      '<path d="M176 70 Q200 96 190 128" fill="none" stroke="' + C.hair + '" stroke-width="12" stroke-linecap="round"/>' +
+      '<rect x="142" y="92" width="16" height="16" fill="' + C.skin + '"/>' +
+      '<circle cx="150" cy="70" r="28" fill="' + C.skin + '"/>' +
+      '<path d="M122 68 Q124 38 150 38 Q176 38 178 68 Q164 52 150 52 Q136 52 122 68 Z" fill="' + C.hair + '"/>' +
+      '<path d="M170 44 l14 -9 l0 18 z M170 44 l-12 -8 l2 15 z" fill="' + C.bow + '" stroke="#bbb"/>' +
+      '<circle cx="140" cy="72" r="2.6" fill="' + C.line + '"/><circle cx="160" cy="72" r="2.6" fill="' + C.line + '"/>' +
+      '<path d="M141 83 Q150 90 159 83" fill="none" stroke="' + C.line + '" stroke-width="2" stroke-linecap="round"/>';
+  }
+  function bodySide() { // facing right
+    return '<rect x="139" y="290" width="14" height="72" rx="6" fill="' + C.skin + '"/>' +
+      '<rect x="137" y="338" width="18" height="26" rx="4" fill="' + C.sock + '" stroke="#ccc"/>' +
+      '<ellipse cx="152" cy="368" rx="18" ry="7" fill="' + C.shoe + '"/>' +
+      '<path d="M124 212 L166 212 L176 296 L116 296 Z" fill="' + C.greenD + '"/>' +
+      '<path d="M124 114 Q146 102 164 114 L166 216 L124 216 Z" fill="' + C.green + '"/>' +
+      '<rect x="123" y="206" width="44" height="10" fill="#3B2A1A"/>' +
+      '<path d="M130 108 L166 112 L160 140 Z" fill="' + C.scarf + '"/>' +
+      '<path d="M118 66 Q96 92 106 128" fill="none" stroke="' + C.hair + '" stroke-width="12" stroke-linecap="round"/>' +
+      '<rect x="138" y="92" width="15" height="16" fill="' + C.skin + '"/>' +
+      '<circle cx="146" cy="70" r="28" fill="' + C.skin + '"/>' +
+      '<path d="M118 74 Q112 38 146 38 Q172 40 172 58 Q156 50 144 56 Q134 62 132 80 Z" fill="' + C.hair + '"/>' +
+      '<path d="M122 44 l-14 -9 l0 18 z M122 44 l12 -8 l-2 15 z" fill="' + C.bow + '" stroke="#bbb"/>' +
+      '<circle cx="162" cy="72" r="2.6" fill="' + C.line + '"/>' +
+      '<path d="M174 72 l5 5 l-5 2" fill="none" stroke="#C99A78" stroke-width="2"/>' +
+      '<path d="M160 85 Q166 88 170 84" fill="none" stroke="' + C.line + '" stroke-width="2" stroke-linecap="round"/>';
+  }
+  var RD = [[118, 126], [108, 170], [104, 212]], LD = [[182, 126], [192, 170], [196, 212]];
+  var RUP = [[118, 126], [114, 80], [112, 34]];
+  var SSH = [145, 128];
+  /* frame 0 = start / still pose, frame 1 = second pose of a moving signal. showArrows adds motion arrows. */
+  function inner(id, frame, showArrows) {
+    var o = '';
+    if (id === 's1') { o = bodyFront() + arm(LD) + arm(RUP); }
+    else if (id === 's2') {
+      var hx = frame ? 132 : 94;
+      o = bodyFront() + arm(LD) + arm([[118, 126], [114, 80], [hx, 36]]);
+      if (showArrows) o += arrow('M78 30 A36 16 0 1 1 82 44');
+    }
+    else if (id === 's3') { o = bodyFront() + arm([[182, 126], [230, 126], [272, 126]]) + arm([[118, 126], [70, 126], [28, 126]]); }
+    else if (id === 's4') {
+      o = arm([SSH, [196, 138], [240, 138]], false, 'flat') + bodySide() + arm([SSH, [196, 124], [240, 124]], false, 'flat');
+    }
+    else if (id === 's5') {
+      o = bodySide() + (frame ? arm([SSH, [196, 128], [242, 128]]) : arm([SSH, [150, 80], [152, 34]]));
+      if (showArrows) o += arrow('M176 30 Q246 36 258 104') + arrow('M196 170 L270 170');
+    }
+    else if (id === 's6') {
+      o = bodySide() + (frame ? arm([SSH, [190, 156], [232, 184]], false, 'flat') : arm([SSH, [196, 128], [242, 128]], false, 'flat'));
+      if (showArrows) o += arrow('M270 122 L270 190', true);
+    }
+    else if (id === 's8') {
+      o = bodySide() + (frame ? arm([SSH, [192, 106], [236, 84]], false, 'flat') : arm([SSH, [196, 128], [242, 128]], false, 'flat'));
+      if (showArrows) o += arrow('M270 64 L270 132', true);
+    }
+    else if (id === 's7') {
+      o = bodyFront() + arm(LD) + (frame ? arm([[118, 126], [112, 82], [110, 40]], true) : arm([[118, 126], [92, 150], [102, 112]], true));
+      if (showArrows) o += arrow('M72 44 L72 116', true);
+    }
+    return o;
+  }
+  function svg(id, frame, opts) {
+    opts = opts || {};
+    var bg = opts.bg === undefined ? '#FFF8E7' : opts.bg;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 390" width="' + (opts.w || 300) + '" height="' + (opts.h || 390) + '">' +
+      '<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="' + C.arrow + '"/></marker></defs>' +
+      (bg ? '<rect width="300" height="390" rx="18" fill="' + bg + '"/>' : '') +
+      '<ellipse cx="150" cy="374" rx="70" ry="8" fill="rgba(0,0,0,.10)"/>' +
+      inner(id, frame ? 1 : 0, opts.arrows !== false) + '</svg>';
+  }
+  var HS = { SIGNALS: SIGNALS, WHISTLE: WHISTLE, svg: svg, COLORS: C };
+  if (typeof module !== 'undefined' && module.exports) module.exports = HS; else root.HS = HS;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var HS = window.HS, S = HS.SIGNALS, W = HS.WHISTLE;
+  var byId = {}; S.forEach(function (s) { byId[s.id] = s; });
+  var view = document.getElementById('view');
+  var player = document.getElementById('player');
+  var toastEl = document.getElementById('toast');
+  var REDUCED = false;
+  try { REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var PAIRS = [['s1', 's2'], ['s1', 's7'], ['s3', 's4'], ['s6', 's8']];
+
+  /* ---------- storage (safe) ---------- */
+  var mem = {};
+  function load(k, d) { try { var v = window.localStorage.getItem('hs_' + k); return v === null ? (k in mem ? mem[k] : d) : JSON.parse(v); } catch (e) { return k in mem ? mem[k] : d; } }
+  function save(k, v) { mem[k] = v; try { window.localStorage.setItem('hs_' + k, JSON.stringify(v)); } catch (e) {} }
+
+  /* ---------- helpers ---------- */
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pick(a, n, not) { return shuffle(a.filter(function (x) { return not.indexOf(x) < 0; })).slice(0, n); }
+  var toastT = 0;
+  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 2600); }
+
+  /* ---------- figures ---------- */
+  var frame = 0;
+  function figSvg(id, f, arrows) { return HS.svg(id, f, { w: '100%', h: '100%', arrows: arrows }); }
+  function fig(id, cls, arrows) {
+    arrows = arrows !== false;
+    return '<div class="fig ' + (cls || '') + '" data-fig="' + id + '" data-arrows="' + (arrows ? 1 : 0) + '" data-f="0" role="img" aria-label="A Girl Guide leader making a hand signal">' + figSvg(id, 0, arrows) + '</div>';
+  }
+  function paintFigs(f) {
+    var els = document.querySelectorAll('.fig[data-fig]');
+    for (var i = 0; i < els.length; i++) {
+      var s = byId[els[i].getAttribute('data-fig')];
+      if (!s || !s.moving) continue;
+      els[i].setAttribute('data-f', f);
+      els[i].innerHTML = figSvg(s.id, f, els[i].getAttribute('data-arrows') === '1');
+    }
+  }
+  if (!REDUCED) setInterval(function () { frame = frame ? 0 : 1; paintFigs(frame); }, 700);
+  document.addEventListener('click', function (e) {
+    if (!REDUCED) return;
+    var f = e.target.closest && e.target.closest('.fig[data-fig]');
+    if (!f || f.closest('button')) return;
+    var s = byId[f.getAttribute('data-fig')]; if (!s || !s.moving) return;
+    var nf = f.getAttribute('data-f') === '1' ? 0 : 1; f.setAttribute('data-f', nf);
+    f.innerHTML = figSvg(s.id, nf, f.getAttribute('data-arrows') === '1');
+  });
+
+  /* ---------- read-aloud: one shared <audio>, speechSynthesis fallback ---------- */
+  var sp = { btn: null, mode: null, paused: false };
+  function setBtn(state) {
+    if (!sp.btn) return;
+    sp.btn.innerHTML = state === 'play' ? '⏸ Pause' : state === 'paused' ? '▶ Resume' : '🔊 Listen';
+    sp.btn.classList.toggle('on', state !== 'idle');
+    sp.btn.setAttribute('aria-pressed', state === 'play' ? 'true' : 'false');
+  }
+  function stopSpeech() {
+    try { player.pause(); player.removeAttribute('src'); } catch (e) {}
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    setBtn('idle'); sp.btn = null; sp.mode = null; sp.paused = false;
+  }
+  function pickVoice() {
+    var vs = []; try { vs = window.speechSynthesis.getVoices() || []; } catch (e) {}
+    var gb = vs.filter(function (v) { return /en[-_]GB/i.test(v.lang); });
+    var fem = /female|sonia|libby|maisie|kate|serena|martha|hazel|susan|stephanie|fiona/i;
+    return gb.filter(function (v) { return fem.test(v.name); })[0] || gb[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
+  }
+  function tts(text) {
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') { toast('Read-aloud is not available on this device.'); setBtn('idle'); sp.btn = null; return; }
+    try {
+      var u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = 0.9;
+      var v = pickVoice(); if (v) u.voice = v;
+      var mine = sp.btn;
+      u.onend = u.onerror = function () { if (sp.btn === mine) { setBtn('idle'); sp.btn = null; sp.mode = null; } };
+      window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+      sp.mode = 'tts'; sp.paused = false; setBtn('play');
+    } catch (e) { toast('Read-aloud is not available on this device.'); setBtn('idle'); sp.btn = null; }
+  }
+  function listen(key, text, btn) {
+    if (sp.btn === btn && sp.mode) {
+      if (sp.paused) { sp.paused = false; setBtn('play'); if (sp.mode === 'clip') { var p = player.play(); if (p && p.catch) p.catch(function () {}); } else { try { window.speechSynthesis.resume(); } catch (e) {} } }
+      else { sp.paused = true; setBtn('paused'); if (sp.mode === 'clip') player.pause(); else { try { window.speechSynthesis.pause(); } catch (e) {} } }
+      return;
+    }
+    stopSpeech(); sp.btn = btn;
+    var src = 'audio/app/' + key + '.mp3';
+    sp.mode = 'clip'; setBtn('play'); player.src = src;
+    var pr; try { pr = player.play(); } catch (e) { tts(text); return; }
+    if (pr && pr.catch) pr.catch(function (err) { if (err && err.name === 'AbortError') return; if (sp.btn === btn && sp.mode === 'clip' && !sp.paused) tts(text); });
+  }
+  player.addEventListener('ended', function () { setBtn('idle'); sp.btn = null; sp.mode = null; });
+  player.addEventListener('error', function () { if (sp.btn && sp.mode === 'clip' && player.getAttribute('src')) { var b = sp.btn; tts(b.getAttribute('data-text') || ''); } });
+  try { if (window.speechSynthesis) window.speechSynthesis.getVoices(); } catch (e) {}
+  function whistleSay(w) { return w.en + '. It means: ' + w.means; }
+
+  /* ---------- whistle (Web Audio) ---------- */
+  var actx = null, wnodes = [], wTimer = 0;
+  window.__whistleNodes = 0;
+  function stopWhistle() { clearTimeout(wTimer); wnodes.forEach(function (n) { try { n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} }); wnodes = []; var b = document.querySelectorAll('[data-wplay].on'); for (var i = 0; i < b.length; i++) b[i].classList.remove('on'); }
+  function blast(t, dur) {
+    var osc = actx.createOscillator(), lfo = actx.createOscillator(), lg = actx.createGain(), g = actx.createGain();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(2800, t);
+    lfo.type = 'sine'; lfo.frequency.setValueAtTime(7, t); lg.gain.setValueAtTime(40, t);
+    lfo.connect(lg); lg.connect(osc.frequency);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.22, t + 0.02);
+    g.gain.setValueAtTime(0.22, t + dur - 0.04); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g); g.connect(actx.destination);
+    osc.start(t); lfo.start(t); osc.stop(t + dur + 0.02); lfo.stop(t + dur + 0.02);
+    wnodes.push(osc, lfo); window.__whistleNodes += 4;
+  }
+  function playWhistle(w, lead, btn) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { toast('This device cannot play the whistle sound.'); return 0; }
+    try {
+      if (!actx) actx = new AC();
+      if (actx.state === 'suspended') actx.resume();
+      stopWhistle();
+      var t = actx.currentTime + 0.06, t0 = t;
+      if (lead && w.id !== 'w1') { blast(t, 1.0); t += 1.0 + 0.6; }
+      w.pattern.split(/\s+/).forEach(function (tok) { var d = tok.indexOf('—') >= 0 ? 1.0 : 0.2; blast(t, d); t += d + 0.18; });
+      if (btn) { btn.classList.add('on'); wTimer = setTimeout(function () { btn.classList.remove('on'); }, (t - t0) * 1000); }
+      return t - t0;
+    } catch (e) { toast('This device cannot play the whistle sound.'); return 0; }
+  }
+  function patHTML(w, lead) {
+    var h = '';
+    if (lead && w.id !== 'w1') h += '<span class="pre" title="one long blast first"></span><small>then</small>';
+    w.pattern.split(/\s+/).forEach(function (tok) { h += '<span class="' + (tok.indexOf('—') >= 0 ? 'l' : 's') + '"></span>'; });
+    return '<div class="pat" aria-label="' + esc(w.en) + '">' + h + '</div>';
+  }
+
+  /* ---------- router ---------- */
+  var timers = [];
+  function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+  function every(fn, ms) { var t = setInterval(fn, ms); timers.push(t); return t; }
+  function clearTimers() { timers.forEach(function (t) { clearTimeout(t); clearInterval(t); }); timers = []; }
+  var current = 'home', onKey = null;
+  var VIEWS = {};
+  function go(name) {
+    stopSpeech(); stopWhistle(); clearTimers(); onKey = null;
+    current = name;
+    var nb = document.querySelectorAll('.nav button');
+    for (var i = 0; i < nb.length; i++) { if (nb[i].getAttribute('data-go') === name) nb[i].setAttribute('aria-current', 'page'); else nb[i].removeAttribute('aria-current'); }
+    VIEWS[name]();
+    window.scrollTo(0, 0);
+  }
+  function footer() { return '<p class="foot">Girl Guides M2 - Hand signals - T.Chris</p>'; }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-go]');
+    if (b) go(b.getAttribute('data-go'));
+  });
+  document.addEventListener('keydown', function (e) { if (onKey && !e.metaKey && !e.ctrlKey && !e.altKey) onKey(e); });
+
+  /* ---------- theme ---------- */
+  (function () {
+    var root = document.documentElement, t = load('theme', null);
+    if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t);
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme');
+      if (!cur) { var d = false; try { d = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {} cur = d ? 'dark' : 'light'; }
+      var n = cur === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', n); save('theme', n);
+    });
+  })();
+
+  /* ---------- HOME ---------- */
+  VIEWS.home = function () {
+    var bq = load('best_quiz', null), bs = load('best_speed', null), seen = load('seen', []);
+    function tile(go, ico, t, d, best) { return '<button class="tile" data-go="' + go + '"><span class="ico" aria-hidden="true">' + ico + '</span><span><b>' + t + '</b><small>' + d + '</small></span>' + (best ? '<span class="best">' + best + '</span>' : '') + '</button>'; }
+    view.innerHTML =
+      '<section class="hero pop"><div><span class="rule-tag">The golden rule</span>' +
+      '<h1>Stop. Look. <em>Then move.</em></h1>' +
+      '<p>At camp the leader does not shout. She uses her arms. When you see a signal, freeze, read it, and then move with your patrol.</p>' +
+      '<div class="steps"><span>1 Stop</span><span>2 Look</span><span>3 Then move</span></div></div>' +
+      fig('s1', '', false) + '</section>' +
+      '<div class="row" style="margin-top:12px"><button class="btn gold" id="ruleBtn" data-text="The golden rule. Stop. Look. Then move." aria-pressed="false">🔊 Listen</button><span class="ctrl-lab">Hear the golden rule</span></div>' +
+      '<div class="tiles">' +
+      tile('learn', '📖', 'Learn', 'The 8 hand signals, one card each', seen.length ? seen.length + ' / 8 seen' : '') +
+      tile('quiz', '🎯', 'Quiz', 'What is the leader telling you?', bq !== null ? 'Best ' + bq + ' / 100' : '') +
+      tile('speed', '⚡', 'Speed round', '45 seconds. How many can you name?', bs !== null ? 'Best ' + bs : '') +
+      tile('leader', '🙋‍♀️', 'Leader says', 'Big-screen game for the whole class', '') +
+      tile('whistle', '📣', 'Whistle', 'Bonus: 5 whistle signals to hear', '') +
+      '</div>' + footer();
+    document.getElementById('ruleBtn').onclick = function () { listen('rule', 'The golden rule. Stop. Look. Then move.', this); };
+  };
+
+  /* ---------- LEARN ---------- */
+  var learnI = 0;
+  VIEWS.learn = function () {
+    function draw() {
+      stopSpeech();
+      var s = S[learnI], seen = load('seen', []);
+      if (seen.indexOf(s.id) < 0) { seen.push(s.id); save('seen', seen); }
+      var dots = S.map(function (x, i) { return '<button data-dot="' + i + '" class="' + (i === learnI ? 'cur' : seen.indexOf(x.id) >= 0 ? 'seen' : '') + '" aria-label="Signal ' + x.n + (i === learnI ? ', showing now' : '') + '"><i></i></button>'; }).join('');
+      view.innerHTML =
+        '<h1 class="view-title">Learn the signals</h1><p class="lead">Watch the leader. Read how she does it and what it means.</p>' +
+        '<article class="card learn pop"><div><div class="figwrap">' + fig(s.id) + '<span class="num" aria-hidden="true">' + s.n + '</span></div>' +
+        (s.moving ? '<p class="tapnote">Tap the picture to see the second position.</p>' : '') + '</div>' +
+        '<div><span class="kicker">Signal ' + s.n + ' of ' + S.length + (s.moving ? ' · moving signal' : ' · still signal') + '</span>' +
+        '<h2>' + esc(s.en) + '</h2><p class="th" lang="th">' + esc(s.th) + '</p>' +
+        '<div class="fact"><span class="kicker">How</span><p>' + esc(s.how) + '</p></div>' +
+        '<div class="fact means"><span class="kicker">Means</span><p>' + esc(s.means) + '</p></div>' +
+        '<div class="note"><span class="tag rem">Remember</span><p>' + esc(s.memory) + '</p></div>' +
+        '<div class="note"><span class="tag watch">Watch out</span><p>' + esc(s.mistake) + '</p></div>' +
+        '<div class="row" style="margin-top:8px"><button class="btn gold" id="listenBtn" data-text="' + esc(s.say) + '" aria-pressed="false">🔊 Listen</button></div>' +
+        '</div></article>' +
+        '<div class="dots">' + dots + '</div>' +
+        '<div class="pn"><button class="btn" id="prevBtn"' + (learnI === 0 ? ' disabled' : '') + '>← Back</button><span class="count">' + (learnI + 1) + ' / ' + S.length + '</span>' +
+        (learnI === S.length - 1 ? '<button class="btn primary" data-go="quiz">Try the quiz →</button>' : '<button class="btn primary" id="nextBtn">Next →</button>') + '</div>' + footer();
+      paintFigs(frame);
+      document.getElementById('listenBtn').onclick = function () { listen(s.id, s.say, this); };
+      var p = document.getElementById('prevBtn'), n = document.getElementById('nextBtn');
+      p.onclick = function () { if (learnI > 0) { learnI--; draw(); } };
+      if (n) n.onclick = function () { learnI++; draw(); };
+      var d = view.querySelectorAll('[data-dot]');
+      for (var i = 0; i < d.length; i++) d[i].onclick = function () { learnI = +this.getAttribute('data-dot'); draw(); };
+    }
+    onKey = function (e) { if (e.key === 'ArrowRight' && learnI < S.length - 1) { learnI++; draw(); } else if (e.key === 'ArrowLeft' && learnI > 0) { learnI--; draw(); } };
+    draw();
+  };
+
+  /* ---------- QUIZ ---------- */
+  function buildRound() {
+    var ids = shuffle(S.map(function (s) { return s.id; })), qs = [], i;
+    for (i = 0; i < 4; i++) (function (s) {
+      var others = pick(S, 3, [s]);
+      qs.push({ type: 'A', tag: '', prompt: 'What is the leader telling you?', stem: '<div class="qstem">' + fig(s.id) + '</div>',
+        opts: shuffle([{ h: esc(s.means), ok: true }].concat(others.map(function (o) { return { h: esc(o.means), ok: false }; }))),
+        hint: s.memory, explain: '<b>' + esc(s.en) + '</b>' + esc(s.means) });
+    })(byId[ids[i]]);
+    for (i = 4; i < 7; i++) (function (s) {
+      var others = pick(S, 3, [s]);
+      qs.push({ type: 'B', tag: '', prompt: 'Which signal is “' + esc(s.en) + '”?', stem: '', figs: true,
+        opts: shuffle([{ h: fig(s.id), ok: true, label: 'Picture' }].concat(others.map(function (o) { return { h: fig(o.id), ok: false, label: 'Picture' }; }))),
+        hint: s.memory, explain: '<b>' + esc(s.en) + '</b>' + esc(s.means) });
+    })(byId[ids[i]]);
+    shuffle(PAIRS).slice(0, 3).forEach(function (p) {
+      var pr = shuffle(p), a = byId[pr[0]], b = byId[pr[1]];
+      qs.push({ type: 'C', tag: 'Tricky pair', prompt: 'Which is different? Look closely, then choose the true sentence.',
+        stem: '<div class="qstem"><div class="pair"><div><span class="lab">A</span>' + fig(a.id) + '</div><div><span class="lab">B</span>' + fig(b.id) + '</div></div></div>',
+        opts: shuffle([
+          { h: 'A is “' + esc(a.en) + '”. B is “' + esc(b.en) + '”.', ok: true },
+          { h: 'A is “' + esc(b.en) + '”. B is “' + esc(a.en) + '”.', ok: false },
+          { h: 'A and B are both “' + esc(a.en) + '”.', ok: false },
+          { h: 'A and B are both “' + esc(b.en) + '”.', ok: false }]),
+        hint: a.memory + ' ' + b.memory,
+        explain: '<b>A: ' + esc(a.en) + '</b>' + esc(a.means) + '<b style="margin-top:6px">B: ' + esc(b.en) + '</b>' + esc(b.means) });
+    });
+    return shuffle(qs);
+  }
+  function starsHTML(pct) { var n = pct >= 100 ? 3 : pct >= 75 ? 2 : pct >= 50 ? 1 : 0, h = ''; for (var i = 0; i < 3; i++) h += '<span class="' + (i < n ? '' : 'off') + '">⭐</span>'; return '<div class="stars" aria-label="' + n + ' out of 3 stars">' + h + '</div>'; }
+  VIEWS.quiz = function () {
+    var qs, qi, score, firstTry, tries, done;
+    function intro() {
+      var best = load('best_quiz', null);
+      view.innerHTML = '<h1 class="view-title">Quiz</h1><p class="lead">What is the leader telling you?</p>' +
+        '<div class="card pop"><p><b>10 questions.</b> Right first time = 10 points. If you miss, you get a hint and one more try for 5 points.</p>' +
+        '<p style="margin-top:8px">Stars: ⭐ 50 points · ⭐⭐ 75 points · ⭐⭐⭐ 100 points.</p>' +
+        (best !== null ? '<p style="margin-top:8px" class="pill" id="bestPill">Your best: ' + best + ' / 100</p>' : '') +
+        '<div class="row" style="margin-top:14px"><button class="btn primary big" id="startQuiz">Start the quiz</button><button class="btn" data-go="learn">Learn first</button></div></div>' + footer();
+      document.getElementById('startQuiz').onclick = start;
+    }
+    function start() { qs = buildRound(); qi = 0; score = 0; firstTry = 0; show(); }
+    function show() {
+      var q = qs[qi]; tries = 0; done = false;
+      view.innerHTML =
+        '<div class="qhead"><span class="pill" id="qcount">Question ' + (qi + 1) + ' / ' + qs.length + '</span><div class="bar"><i style="width:' + (qi / qs.length * 100) + '%"></i></div><span class="pill" id="qscore">' + score + ' pts</span></div>' +
+        '<div class="card pop" id="qcard" data-type="' + q.type + '">' + (q.tag ? '<span class="qtag">' + q.tag + '</span>' : '') +
+        '<h2 class="qprompt">' + q.prompt + '</h2>' +
+        '<div class="qgrid' + (q.stem ? ' split' : '') + '">' + q.stem +
+        '<div><div class="opts' + (q.figs ? ' figs' : '') + '">' + q.opts.map(function (o, i) { return '<button class="opt" data-i="' + i + '"' + (o.ok ? ' data-ok="1"' : '') + (o.label ? ' aria-label="' + o.label + ' ' + (i + 1) + '"' : '') + '>' + o.h + '</button>'; }).join('') + '</div>' +
+        '<div id="fb" aria-live="polite"></div></div></div></div>' + footer();
+      paintFigs(frame);
+      var bs = view.querySelectorAll('.opt');
+      for (var i = 0; i < bs.length; i++) bs[i].onclick = answer;
+    }
+    function answer() {
+      if (done || this.disabled) return;
+      var q = qs[qi], ok = q.opts[+this.getAttribute('data-i')].ok, fb = document.getElementById('fb');
+      if (ok) {
+        var pts = tries === 0 ? 10 : 5; score += pts; if (tries === 0) firstTry++;
+        finish('<div class="fb good"><b>' + (tries === 0 ? 'Yes! +10 points' : 'Got it. +5 points') + '</b>' + q.explain + '</div>');
+      } else if (tries === 0) {
+        tries = 1; this.classList.add('wrong'); this.disabled = true;
+        fb.innerHTML = '<div class="fb hint"><b>Not this one. Here is a hint:</b>' + esc(q.hint) + '<br>Try once more for 5 points.</div>';
+      } else {
+        this.classList.add('wrong');
+        finish('<div class="fb bad"><b>Not quite. Look at the green answer.</b>' + q.explain + '</div>');
+      }
+    }
+    function finish(html) {
+      done = true;
+      var bs = view.querySelectorAll('.opt');
+      for (var i = 0; i < bs.length; i++) { if (bs[i].getAttribute('data-ok')) bs[i].classList.add('right'); bs[i].disabled = true; }
+      document.getElementById('qscore').textContent = score + ' pts';
+      document.getElementById('fb').innerHTML = html + '<div class="row" style="margin-top:12px"><button class="btn primary" id="qnext">' + (qi === qs.length - 1 ? 'See my score' : 'Next question →') + '</button></div>';
+      var n = document.getElementById('qnext'); n.onclick = function () { qi++; if (qi >= qs.length) results(); else { show(); window.scrollTo(0, 0); } };
+      try { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    }
+    function results() {
+      var max = qs.length * 10, pct = score / max * 100, best = load('best_quiz', null), isBest = best === null || score > best;
+      if (isBest) save('best_quiz', score);
+      var msg = pct >= 100 ? 'Perfect! You read every signal.' : pct >= 75 ? 'Great work. Your patrol can trust you.' : pct >= 50 ? 'Good start. One more round?' : 'Keep going. Look at the cards again, then try once more.';
+      view.innerHTML = '<div class="card pop center" style="text-align:center" id="results">' + starsHTML(pct) +
+        '<div class="bigscore" id="finalScore">' + score + '<span style="font-size:28px"> / ' + max + '</span></div>' +
+        '<p style="font-weight:800;font-size:19px;margin-top:6px">' + msg + '</p>' +
+        '<p class="lead" style="margin-top:6px">Right first time: ' + firstTry + ' of ' + qs.length + '. ' + (isBest ? 'New best score!' : 'Your best: ' + best + ' / ' + max + '.') + '</p>' +
+        '<div class="row center"><button class="btn primary big" id="again">Play again</button><button class="btn" data-go="learn">Back to the cards</button><button class="btn" data-go="speed">Speed round</button></div></div>' + footer();
+      document.getElementById('again').onclick = start;
+    }
+    intro();
+  };
+
+  /* ---------- SPEED ---------- */
+  VIEWS.speed = function () {
+    var SECS = window.__speedSecs || 45, score, streak, bestStreak, wrong, endAt, cur, lock, last;
+    function intro() {
+      var best = load('best_speed', null);
+      view.innerHTML = '<h1 class="view-title">Speed round</h1><p class="lead">A signal appears. Tap its name as fast as you can.</p>' +
+        '<div class="card pop"><p><b>' + SECS + ' seconds.</b> One point for every right answer. Keep your streak alive!</p>' +
+        (best !== null ? '<p style="margin-top:8px" class="pill">Your best: ' + best + '</p>' : '') +
+        '<div class="row" style="margin-top:14px"><button class="btn primary big" id="startSpeed">Ready, steady, go!</button></div></div>' + footer();
+      document.getElementById('startSpeed').onclick = start;
+    }
+    function start() {
+      score = 0; streak = 0; bestStreak = 0; wrong = 0; last = null; lock = false;
+      view.innerHTML = '<div class="speed"><div class="qhead"><span class="pill" id="spTime">' + SECS + ' s</span><div class="bar timer"><i id="spBar" style="width:100%"></i></div><span class="pill" id="spScore">0</span><span class="pill streak" id="spStreak">🔥 0</span></div>' +
+        '<div class="card"><div class="inner"><div id="spFig"></div><div class="opts" id="spOpts"></div></div></div></div>' + footer();
+      endAt = Date.now() + SECS * 1000;
+      every(tick, 100); next();
+    }
+    function tick() {
+      var left = Math.max(0, endAt - Date.now());
+      var t = document.getElementById('spTime'); if (!t) return;
+      t.textContent = Math.ceil(left / 1000) + ' s';
+      document.getElementById('spBar').style.width = (left / (SECS * 10)) + '%';
+      if (left <= 0) end();
+    }
+    function next() {
+      lock = false;
+      var pool = S.filter(function (s) { return s !== last; }); cur = pool[Math.floor(Math.random() * pool.length)]; last = cur;
+      var opts = shuffle([cur].concat(pick(S, 3, [cur])));
+      document.getElementById('spFig').innerHTML = fig(cur.id);
+      paintFigs(frame);
+      var box = document.getElementById('spOpts');
+      box.innerHTML = opts.map(function (o) { return '<button class="opt" data-id="' + o.id + '">' + esc(o.en) + '</button>'; }).join('');
+      var bs = box.querySelectorAll('.opt'); for (var i = 0; i < bs.length; i++) bs[i].onclick = tap;
+    }
+    function tap() {
+      if (lock) return; lock = true;
+      var ok = this.getAttribute('data-id') === cur.id;
+      if (ok) { score++; streak++; if (streak > bestStreak) bestStreak = streak; this.classList.add('right'); }
+      else { wrong++; streak = 0; this.classList.add('wrong'); var r = view.querySelector('.opt[data-id="' + cur.id + '"]'); if (r) r.classList.add('right'); }
+      document.getElementById('spScore').textContent = score;
+      document.getElementById('spStreak').textContent = '🔥 ' + streak;
+      later(function () { if (document.getElementById('spOpts')) next(); }, ok ? 220 : 800);
+    }
+    function end() {
+      clearTimers();
+      var best = load('best_speed', null), isBest = best === null || score > best; if (isBest) save('best_speed', score);
+      view.innerHTML = '<div class="card pop" style="text-align:center" id="speedEnd"><span class="kicker">Time is up</span>' +
+        '<div class="bigscore" id="speedScore">' + score + '</div><p style="font-weight:800;font-size:19px">signals named in ' + SECS + ' seconds</p>' +
+        '<p class="lead" style="margin-top:6px">Longest streak: ' + bestStreak + ' · Misses: ' + wrong + '. ' + (isBest ? 'New best score!' : 'Your best: ' + best + '.') + '</p>' +
+        '<div class="row center"><button class="btn primary big" id="again">Go again</button><button class="btn" data-go="quiz">Quiz</button></div></div>' + footer();
+      document.getElementById('again').onclick = start;
+    }
+    intro();
+  };
+
+  /* ---------- LEADER SAYS ---------- */
+  var L = { secs: 5, auto: false, shown: false };
+  VIEWS.leader = function () {
+    var bag = [], cur = null, revealed = false, t0 = 0, raf = 0, round = 0;
+    view.innerHTML = '<div class="leader" id="leaderWrap"><h1 class="view-title">Leader says</h1><p class="lead">For the whole class. The signal appears with no name. Everyone does it or responds. Then the name appears.</p>' +
+      '<div class="stage"><div id="ldFig"></div><div class="cd" aria-hidden="true"><i id="ldBar"></i></div><div class="name" id="ldName" aria-live="polite"></div></div>' +
+      '<div class="row ctrl center">' +
+      '<button class="btn primary big" id="ldNext">Next signal →</button>' +
+      '<button class="btn" id="ldReveal">Show the name now</button>' +
+      '<button class="btn" id="ldAuto" aria-pressed="false">Auto-play: off</button>' +
+      '<button class="btn" id="ldNames" aria-pressed="false">Names hidden</button>' +
+      '<span class="ctrl-lab">Wait</span><span class="seg" id="ldSeg">' + [3, 5, 8].map(function (n) { return '<button data-s="' + n + '">' + n + ' s</button>'; }).join('') + '</span>' +
+      '<button class="btn" id="ldFs">Full screen</button>' +
+      '</div><p class="safety" id="ldSafe"><b>Safety:</b> In class: crouch low instead of lying down, and walk faster on the spot instead of running.</p></div>' + footer();
+    var bar = document.getElementById('ldBar'), nameEl = document.getElementById('ldName');
+    function ui() {
+      var a = document.getElementById('ldAuto'), n = document.getElementById('ldNames');
+      a.textContent = 'Auto-play: ' + (L.auto ? 'on' : 'off'); a.classList.toggle('on', L.auto); a.setAttribute('aria-pressed', L.auto);
+      n.textContent = L.shown ? 'Names shown' : 'Names hidden'; n.classList.toggle('on', L.shown); n.setAttribute('aria-pressed', L.shown);
+      var sb = document.querySelectorAll('#ldSeg button'); for (var i = 0; i < sb.length; i++) sb[i].classList.toggle('on', +sb[i].getAttribute('data-s') === L.secs);
+    }
+    function nameHTML() { return '<h2 id="ldTitle">' + esc(cur.en) + '</h2><p>' + esc(cur.means) + '</p>'; }
+    function reveal() {
+      if (revealed || !cur) return; revealed = true; cancelAnimationFrame(raf); bar.style.transform = 'scaleX(0)';
+      nameEl.innerHTML = nameHTML(); nameEl.setAttribute('data-revealed', '1');
+      if (L.auto) { var r = round; later(function () { if (r === round && L.auto) next(); }, 3000); }
+    }
+    function next() {
+      round++; clearTimers(); cancelAnimationFrame(raf);
+      if (!bag.length) bag = shuffle(S.filter(function (s) { return s !== cur; })).concat([]);
+      cur = bag.pop(); revealed = false;
+      document.getElementById('ldFig').innerHTML = fig(cur.id); paintFigs(frame);
+      nameEl.removeAttribute('data-revealed');
+      nameEl.innerHTML = L.shown ? nameHTML() : '<span class="q">Do it, or say what it means!</span>';
+      t0 = Date.now(); bar.style.transform = 'scaleX(1)';
+      var r = round;
+      (function step() { if (r !== round || revealed) return; var k = 1 - (Date.now() - t0) / (L.secs * 1000); bar.style.transform = 'scaleX(' + Math.max(0, k) + ')'; if (k > 0) raf = requestAnimationFrame(step); })();
+      later(function () { if (r === round) { if (L.shown) { revealed = false; reveal(); } else reveal(); } }, L.secs * 1000);
+    }
+    document.getElementById('ldNext').onclick = next;
+    document.getElementById('ldReveal').onclick = reveal;
+    document.getElementById('ldAuto').onclick = function () { L.auto = !L.auto; ui(); if (L.auto && revealed) next(); };
+    document.getElementById('ldNames').onclick = function () { L.shown = !L.shown; ui(); if (L.shown && cur) nameEl.innerHTML = nameHTML(); else if (cur && !revealed) nameEl.innerHTML = '<span class="q">Do it, or say what it means!</span>'; };
+    document.getElementById('ldSeg').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; L.secs = +b.getAttribute('data-s'); ui(); next(); };
+    document.getElementById('ldFs').onclick = function () {
+      var w = document.getElementById('leaderWrap');
+      try { if (document.fullscreenElement) document.exitFullscreen(); else if (w.requestFullscreen) { var p = w.requestFullscreen(); if (p && p.catch) p.catch(function () { toast('Full screen is not available here.'); }); w.classList.add('is-fs'); } else toast('Full screen is not available here.'); } catch (e) { toast('Full screen is not available here.'); }
+    };
+    onKey = function (e) { if (e.key === ' ' || e.key === 'ArrowRight') { if (e.target && e.target.tagName === 'BUTTON' && e.key === ' ') return; e.preventDefault(); next(); } else if (e.key === 'Enter' && !(e.target && e.target.tagName === 'BUTTON')) reveal(); };
+    ui(); next();
+  };
+
+  /* ---------- WHISTLE ---------- */
+  var wLead = false;
+  VIEWS.whistle = function () {
+    var order, qi, score, cur, answered;
+    function draw() {
+      view.innerHTML = '<h1 class="view-title">Whistle signals</h1><p class="lead">Bonus. When the leader is far away, she uses a whistle. A long line is a long blast. A dot is a short blast.</p>' +
+        '<div class="row" style="margin-bottom:12px"><button class="btn" id="wLead" aria-pressed="' + wLead + '">' + (wLead ? '✓ ' : '') + 'One long blast first</button><span class="ctrl-lab" style="flex:1;min-width:200px">Turn this on to hear each signal with the long blast first.</span></div>' +
+        '<p class="fact means" id="wRule" style="font-weight:800">Before signals 2 to 5, the leader first blows one long blast.</p><div class="wlist">' + W.map(function (w, i) {
+          return '<div class="card wcard"><span class="kicker">Whistle ' + (i + 1) + '</span><h3>' + esc(w.en) + '</h3>' + patHTML(w, wLead) +
+            '<p class="wmeans">' + esc(w.means) + '</p><p class="th" lang="th" style="margin:0">' + esc(w.th) + '</p>' +
+            '<div class="row"><button class="btn primary" data-wplay="' + w.id + '">▶ Play</button><button class="btn gold" data-wsay="' + w.id + '" data-text="' + esc(whistleSay(w)) + '">🔊 Listen</button></div></div>';
+        }).join('') + '</div>' +
+        '<div class="card" style="margin-top:16px" id="wQuiz"><h3 style="font-size:24px;color:var(--head)">Match quiz</h3><p class="lead" style="margin-bottom:10px">Listen to the whistle. What does it mean? 5 questions.</p>' +
+        '<button class="btn primary big" id="wStart">Start the match quiz</button></div>' + footer();
+      document.getElementById('wLead').onclick = function () { wLead = !wLead; stopWhistle(); stopSpeech(); draw(); };
+      document.getElementById('wStart').onclick = function () { order = shuffle(W); qi = 0; score = 0; ask(); };
+      var pb = view.querySelectorAll('[data-wplay]'), i;
+      for (i = 0; i < pb.length; i++) pb[i].onclick = function () { stopSpeech(); var id = this.getAttribute('data-wplay'); playWhistle(W.filter(function (w) { return w.id === id; })[0], wLead, this); };
+      var sb = view.querySelectorAll('[data-wsay]');
+      for (i = 0; i < sb.length; i++) sb[i].onclick = function () { stopWhistle(); var id = this.getAttribute('data-wsay'); var w = W.filter(function (x) { return x.id === id; })[0]; listen(id, whistleSay(w), this); };
+    }
+    function ask() {
+      cur = order[qi]; answered = false; stopSpeech();
+      var opts = shuffle([cur].concat(pick(W, 3, [cur]))), box = document.getElementById('wQuiz');
+      box.innerHTML = '<div class="qhead"><span class="pill">Whistle ' + (qi + 1) + ' / ' + order.length + '</span><span class="sp" style="flex:1"></span><span class="pill" id="wScore">' + score + ' right</span></div>' +
+        '<h3 class="qprompt">Listen. What does this whistle mean?</h3>' +
+        '<div class="row" style="margin-bottom:12px"><button class="btn gold big" id="wAgain">▶ Play the whistle</button></div>' +
+        '<div class="opts">' + opts.map(function (o) { return '<button class="opt" data-id="' + o.id + '">' + esc(o.means) + '</button>'; }).join('') + '</div><div id="wfb" aria-live="polite"></div>';
+      document.getElementById('wAgain').onclick = function () { playWhistle(cur, wLead, this); };
+      var bs = box.querySelectorAll('.opt'); for (var i = 0; i < bs.length; i++) bs[i].onclick = pickAns;
+      playWhistle(cur, wLead, document.getElementById('wAgain'));
+      try { box.scrollIntoView({ block: 'start' }); } catch (e) {}
+    }
+    function pickAns() {
+      if (answered) return; answered = true;
+      var ok = this.getAttribute('data-id') === cur.id; if (ok) score++;
+      var bs = document.querySelectorAll('#wQuiz .opt');
+      for (var i = 0; i < bs.length; i++) { bs[i].disabled = true; if (bs[i].getAttribute('data-id') === cur.id) bs[i].classList.add('right'); }
+      if (!ok) this.classList.add('wrong');
+      document.getElementById('wScore').textContent = score + ' right';
+      document.getElementById('wfb').innerHTML = '<div class="fb ' + (ok ? 'good' : 'bad') + '"><b>' + (ok ? 'Yes!' : 'Not quite.') + ' ' + esc(cur.en) + '</b>' + patHTML(cur, false) + esc(cur.means) + '</div>' +
+        '<div class="row" style="margin-top:12px"><button class="btn primary" id="wNext">' + (qi === order.length - 1 ? 'See my score' : 'Next whistle →') + '</button></div>';
+      document.getElementById('wNext').onclick = function () {
+        stopWhistle(); qi++;
+        if (qi < order.length) return ask();
+        var best = load('best_whistle', null); if (best === null || score > best) save('best_whistle', score);
+        document.getElementById('wQuiz').innerHTML = '<div style="text-align:center" id="wEnd">' + starsHTML(score / order.length * 100) + '<div class="bigscore">' + score + '<span style="font-size:28px"> / ' + order.length + '</span></div><p style="font-weight:800;margin:6px 0 12px">' + (score === order.length ? 'Sharp ears! Every whistle matched.' : 'Play the cards again, then have another go.') + '</p><button class="btn primary big" id="wStart2">Play again</button></div>';
+        document.getElementById('wStart2').onclick = function () { order = shuffle(W); qi = 0; score = 0; ask(); };
+      };
+    }
+    draw();
+  };
+
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) { var w = document.getElementById('leaderWrap'); if (w) w.classList.remove('is-fs'); } });
+  window.addEventListener('pagehide', function () { stopSpeech(); stopWhistle(); });
+  go('home');
+})();
+
+</script>
+</body>
+</html>
