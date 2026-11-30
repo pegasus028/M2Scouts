@@ -185,6 +185,19 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .pat small{color:var(--muted);font-size:12.5px;font-weight:700}
 .wmeans{font-weight:800;font-size:18px}
 @media(min-width:760px){.wlist{grid-template-columns:1fr 1fr}}
+.me-btn{min-height:40px;max-width:46vw;flex:0 1 auto;min-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 14px;border-radius:999px;border:2px solid var(--accent);background:var(--accent);color:var(--on-accent);font-weight:800;font-size:14px;margin-right:8px}
+@media (max-width:520px){.brand small{display:none}.brand b{font-size:17px}.brand{min-width:0;flex:0 1 auto}.top-in{gap:6px}.me-btn{font-size:13px;padding:6px 10px;margin-right:2px}}
+.signin{position:fixed;inset:0;z-index:20;background:rgba(15,29,22,.82);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.signin[hidden]{display:none}
+.signin-card{background:var(--surface);color:var(--text);border:3px solid var(--accent);border-radius:26px;padding:22px 20px;width:100%;max-width:440px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.signin-badge{font-size:44px;line-height:1}
+.signin-card h2{font-family:var(--display);font-size:30px;color:var(--head);margin:4px 0 6px}
+.signin-card form{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.signin-card input{min-height:56px;border-radius:16px;border:2px solid var(--ink);background:#fff;color:#16181C;font:inherit;font-size:20px;font-weight:800;text-align:center;padding:8px 12px;width:100%}
+.si-msg{min-height:22px;margin-top:8px;font-weight:800;color:var(--warn)}
+.si-list p{font-size:14px;color:var(--muted);margin:6px 0}
+.si-list .pill{border:2px solid var(--line);margin:3px;min-height:40px;font-size:15px;color:var(--text)}
+.si-solo{margin-top:12px;background:none;border:0;color:var(--link);font-weight:800;text-decoration:underline;min-height:44px}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#FFF8E7;border-radius:14px;padding:10px 16px;font-weight:700;font-size:15px;max-width:calc(100vw - 32px);z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
 .pop{animation:pop .28s ease-out}
@@ -203,6 +216,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
       <span><b>Hand Signals Camp</b><small>Girl Guides M2</small></span>
     </button>
     <span class="sp"></span>
+    <button class="me-btn" id="meBtn" hidden aria-label="Your name and camp points. Tap to change your name.">👤 Sign in</button>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark colours" title="Light / dark"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </div></header>
   <main id="view" tabindex="-1"></main>
@@ -213,9 +227,20 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
     <button data-go="leader"><span aria-hidden="true">🙋‍♀️</span>Leader</button>
     <button data-go="whistle"><span aria-hidden="true">📣</span>Whistle</button>
   </nav>
+  <div class="signin" id="signin" hidden role="dialog" aria-modal="true" aria-labelledby="siTitle"><div class="signin-card">
+    <div class="signin-badge" aria-hidden="true">✋</div>
+    <h2 id="siTitle">Welcome to camp!</h2>
+    <p>Type your name or nickname. Your points will show on the class board.</p>
+    <form id="siForm"><input id="siName" type="text" maxlength="24" autocomplete="off" autocapitalize="words" placeholder="Your name" aria-label="Your name">
+    <button class="btn primary big" id="siJoin" type="submit">Join the class</button></form>
+    <p class="si-msg" id="siMsg" aria-live="polite"></p>
+    <div class="si-list" id="siList"></div>
+    <button class="si-solo" id="siSolo" type="button">Play without the class board</button>
+  </div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <audio id="player" preload="none"></audio>
 </div>
+<script src="config.js?v=1"></script>
 <script>
 /* Shared signal list + figure drawing for the M2 Girl Guides "Hand signals" lesson.
    Works in the browser (window.HS) and in Node (module.exports). ONE source for deck, video and app. */
@@ -663,13 +688,13 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
       if (done || this.disabled) return;
       var q = qs[qi], ok = q.opts[+this.getAttribute('data-i')].ok, fb = document.getElementById('fb');
       if (ok) {
-        var pts = tries === 0 ? 10 : 5; score += pts; if (tries === 0) firstTry++;
+        var pts = tries === 0 ? 10 : 5; score += pts; if (tries === 0) firstTry++; Net.add('quiz', pts, tries === 0);
         finish('<div class="fb good"><b>' + (tries === 0 ? 'Yes! +10 points' : 'Got it. +5 points') + '</b>' + q.explain + '</div>');
       } else if (tries === 0) {
         tries = 1; this.classList.add('wrong'); this.disabled = true;
         fb.innerHTML = '<div class="fb hint"><b>Not this one. Here is a hint:</b>' + esc(q.hint) + '<br>Try once more for 5 points.</div>';
       } else {
-        this.classList.add('wrong');
+        this.classList.add('wrong'); Net.add('quiz', 0, false);
         finish('<div class="fb bad"><b>Not quite. Look at the green answer.</b>' + q.explain + '</div>');
       }
     }
@@ -684,7 +709,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
     }
     function results() {
       var max = qs.length * 10, pct = score / max * 100, best = load('best_quiz', null), isBest = best === null || score > best;
-      if (isBest) save('best_quiz', score);
+      if (isBest) save('best_quiz', score); Net.round();
       var msg = pct >= 100 ? 'Perfect! You read every signal.' : pct >= 75 ? 'Great work. Your patrol can trust you.' : pct >= 50 ? 'Good start. One more round?' : 'Keep going. Look at the cards again, then try once more.';
       view.innerHTML = '<div class="card pop center" style="text-align:center" id="results">' + starsHTML(pct) +
         '<div class="bigscore" id="finalScore">' + score + '<span style="font-size:28px"> / ' + max + '</span></div>' +
@@ -734,6 +759,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
     function tap() {
       if (lock) return; lock = true;
       var ok = this.getAttribute('data-id') === cur.id;
+      Net.add('speed', ok ? 5 : 0, ok);
       if (ok) { score++; streak++; if (streak > bestStreak) bestStreak = streak; this.classList.add('right'); }
       else { wrong++; streak = 0; this.classList.add('wrong'); var r = view.querySelector('.opt[data-id="' + cur.id + '"]'); if (r) r.classList.add('right'); }
       document.getElementById('spScore').textContent = score;
@@ -742,7 +768,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
     }
     function end() {
       clearTimers();
-      var best = load('best_speed', null), isBest = best === null || score > best; if (isBest) save('best_speed', score);
+      var best = load('best_speed', null), isBest = best === null || score > best; if (isBest) save('best_speed', score); Net.round();
       view.innerHTML = '<div class="card pop" style="text-align:center" id="speedEnd"><span class="kicker">Time is up</span>' +
         '<div class="bigscore" id="speedScore">' + score + '</div><p style="font-weight:800;font-size:19px">signals named in ' + SECS + ' seconds</p>' +
         '<p class="lead" style="margin-top:6px">Longest streak: ' + bestStreak + ' · Misses: ' + wrong + '. ' + (isBest ? 'New best score!' : 'Your best: ' + best + '.') + '</p>' +
@@ -839,7 +865,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
     }
     function pickAns() {
       if (answered) return; answered = true;
-      var ok = this.getAttribute('data-id') === cur.id; if (ok) score++;
+      var ok = this.getAttribute('data-id') === cur.id; if (ok) score++; Net.add('whistle', ok ? 10 : 0, ok);
       var bs = document.querySelectorAll('#wQuiz .opt');
       for (var i = 0; i < bs.length; i++) { bs[i].disabled = true; if (bs[i].getAttribute('data-id') === cur.id) bs[i].classList.add('right'); }
       if (!ok) this.classList.add('wrong');
@@ -849,13 +875,110 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
       document.getElementById('wNext').onclick = function () {
         stopWhistle(); qi++;
         if (qi < order.length) return ask();
-        var best = load('best_whistle', null); if (best === null || score > best) save('best_whistle', score);
+        var best = load('best_whistle', null); if (best === null || score > best) save('best_whistle', score); Net.round();
         document.getElementById('wQuiz').innerHTML = '<div style="text-align:center" id="wEnd">' + starsHTML(score / order.length * 100) + '<div class="bigscore">' + score + '<span style="font-size:28px"> / ' + order.length + '</span></div><p style="font-weight:800;margin:6px 0 12px">' + (score === order.length ? 'Sharp ears! Every whistle matched.' : 'Play the cards again, then have another go.') + '</p><button class="btn primary big" id="wStart2">Play again</button></div>';
         document.getElementById('wStart2').onclick = function () { order = shuffle(W); qi = 0; score = 0; ask(); };
       };
     }
     draw();
   };
+
+
+  /* ---------- CLASS BOARD: name sign-in and live scores ---------- */
+  var API = String(window.API_URL || '').trim();
+  var ZERO = { score: 0, asked: 0, first: 0, bestStreak: 0, cases: 0, quiz: 0, speed: 0, whistle: 0 };
+  var N = load('net', null) || { name: '', solo: false, epoch: '' };
+  var nt = { streak: 0, busy: false, dirty: false, timer: null, off: 0, closed: false, deb: null, warned: false };
+  function zero() { for (var k in ZERO) N[k] = 0; nt.streak = 0; }
+  if (typeof N.score !== 'number') zero();
+  var meBtn = document.getElementById('meBtn'), signEl = document.getElementById('signin');
+  function call(method, body, qs) {
+    var o = { method: method, redirect: 'follow' };
+    if (method === 'POST') { o.headers = { 'Content-Type': 'text/plain;charset=utf-8' }; o.body = JSON.stringify(body); }
+    return fetch(API + (qs ? (API.indexOf('?') > -1 ? '&' : '?') + qs : ''), o).then(function (r) { return r.json(); });
+  }
+  function onBoard() { return !!(API && N.name && !N.solo); }
+  function clockTxt() {
+    if (!nt.timer || !nt.timer.started) return '';
+    if (nt.closed) return ' · Round over';
+    var left = Math.max(0, Math.round((nt.timer.expirationMs - (Date.now() + nt.off)) / 1000));
+    return ' · ⏱ ' + Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2);
+  }
+  function paintMe() {
+    if (!API) { meBtn.hidden = true; return; }
+    meBtn.hidden = false;
+    meBtn.textContent = onBoard() ? '👤 ' + N.name + ' · ' + N.score + ' pts' + clockTxt() : '👤 Sign in';
+  }
+  function state(r) {
+    if (!r) return;
+    if (r.now) nt.off = r.now - Date.now();
+    if (r.timer) {
+      var t = r.timer, was = nt.closed;
+      if (t.running && t.expirationMs && Date.now() + nt.off > t.expirationMs) t.running = false;
+      nt.timer = t; nt.closed = !!(t.started && !t.running);
+      if (nt.closed && !was && onBoard()) toast('Time is up! Look at the class board.');
+    }
+    if (r.epoch && onBoard() && String(r.epoch) !== String(N.epoch)) {
+      var fresh = N.epoch !== '';
+      N.epoch = String(r.epoch); zero(); save('net', N);
+      if (fresh) toast('New round! Your camp points start from 0.');
+      call('POST', { action: 'register', team: N.name }).catch(function () {});
+    }
+    paintMe();
+  }
+  function push() {
+    if (!onBoard()) return;
+    if (nt.busy) { nt.dirty = true; return; }
+    nt.busy = true; nt.dirty = false;
+    var b = { action: 'score', team: N.name, epoch: N.epoch }; for (var k in ZERO) b[k] = N[k];
+    call('POST', b).then(function (r) { nt.warned = false; state(r); }).catch(function () {
+      if (!nt.warned) { nt.warned = true; toast('No connection to the class board. Keep playing.'); } nt.dirty = true;
+    }).then(function () { nt.busy = false; if (nt.dirty) { clearTimeout(nt.deb); nt.deb = setTimeout(push, 1500); } });
+  }
+  var Net = {
+    add: function (kind, pts, first) {
+      if (!onBoard() || nt.closed) return;
+      N.asked++; if (first) { N.first++; nt.streak++; if (nt.streak > N.bestStreak) N.bestStreak = nt.streak; } else nt.streak = 0;
+      N.score += pts; N[kind] += pts; save('net', N); paintMe();
+      clearTimeout(nt.deb); nt.deb = setTimeout(push, 400);
+    },
+    round: function () { if (!onBoard() || nt.closed) return; N.cases++; save('net', N); clearTimeout(nt.deb); nt.deb = setTimeout(push, 400); }
+  };
+  function showSign() {
+    stopSpeech(); stopWhistle();
+    var inp = document.getElementById('siName'), msg = document.getElementById('siMsg'), list = document.getElementById('siList');
+    inp.value = N.name || ''; msg.textContent = ''; list.innerHTML = '';
+    document.getElementById('siSolo').textContent = N.name ? 'Cancel' : 'Play without the class board';
+    signEl.hidden = false; try { inp.focus(); } catch (e) {}
+    call('GET', null, 'action=names').then(function (r) {
+      if (!r || !r.names || !r.names.length) return;
+      list.innerHTML = '<p>Been here before? Tap your name:</p>' + r.names.map(function (n) { return '<button type="button" class="pill">' + esc(n) + '</button>'; }).join('');
+    }).catch(function () {});
+  }
+  function join(name) {
+    var msg = document.getElementById('siMsg'), btn = document.getElementById('siJoin');
+    name = String(name || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
+    if (!name) { msg.textContent = 'Type your name first.'; return; }
+    btn.disabled = true; msg.textContent = 'Joining…';
+    call('POST', { action: 'register', team: name }).then(function (r) {
+      btn.disabled = false;
+      if (!r || !r.ok) { msg.textContent = r && r.error === 'full' ? 'The class list is full. Ask your teacher.' : 'That did not work. Try again.'; return; }
+      N.name = r.me || name; N.solo = false; N.epoch = String(r.epoch || ''); zero();
+      if (r.saved) for (var k in ZERO) N[k] = Number(r.saved[k]) || 0;
+      save('net', N); signEl.hidden = true; state(r); toast('Welcome, ' + N.name + '! Your points go to the class board.');
+    }).catch(function () { btn.disabled = false; msg.textContent = 'No connection. Check the Wi-Fi and try again, or play without the board.'; });
+  }
+  if (API) {
+    document.getElementById('siForm').addEventListener('submit', function (e) { e.preventDefault(); join(document.getElementById('siName').value); });
+    document.getElementById('siList').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) join(b.textContent); });
+    document.getElementById('siSolo').addEventListener('click', function () { if (!N.name) { N.solo = true; save('net', N); } signEl.hidden = true; paintMe(); });
+    meBtn.addEventListener('click', showSign);
+    setInterval(paintMe, 1000);
+    setInterval(function () { if (onBoard() && !document.hidden && !nt.busy) call('GET').then(state).catch(function () {}); }, 10000);
+    if (onBoard()) call('GET').then(state).catch(function () {});
+    else if (!N.solo) showSign();
+  }
+  paintMe();
 
   document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) { var w = document.getElementById('leaderWrap'); if (w) w.classList.remove('is-fs'); } });
   window.addEventListener('pagehide', function () { stopSpeech(); stopWhistle(); });

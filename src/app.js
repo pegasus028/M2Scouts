@@ -278,13 +278,13 @@
       if (done || this.disabled) return;
       var q = qs[qi], ok = q.opts[+this.getAttribute('data-i')].ok, fb = document.getElementById('fb');
       if (ok) {
-        var pts = tries === 0 ? 10 : 5; score += pts; if (tries === 0) firstTry++;
+        var pts = tries === 0 ? 10 : 5; score += pts; if (tries === 0) firstTry++; Net.add('quiz', pts, tries === 0);
         finish('<div class="fb good"><b>' + (tries === 0 ? 'Yes! +10 points' : 'Got it. +5 points') + '</b>' + q.explain + '</div>');
       } else if (tries === 0) {
         tries = 1; this.classList.add('wrong'); this.disabled = true;
         fb.innerHTML = '<div class="fb hint"><b>Not this one. Here is a hint:</b>' + esc(q.hint) + '<br>Try once more for 5 points.</div>';
       } else {
-        this.classList.add('wrong');
+        this.classList.add('wrong'); Net.add('quiz', 0, false);
         finish('<div class="fb bad"><b>Not quite. Look at the green answer.</b>' + q.explain + '</div>');
       }
     }
@@ -299,7 +299,7 @@
     }
     function results() {
       var max = qs.length * 10, pct = score / max * 100, best = load('best_quiz', null), isBest = best === null || score > best;
-      if (isBest) save('best_quiz', score);
+      if (isBest) save('best_quiz', score); Net.round();
       var msg = pct >= 100 ? 'Perfect! You read every signal.' : pct >= 75 ? 'Great work. Your patrol can trust you.' : pct >= 50 ? 'Good start. One more round?' : 'Keep going. Look at the cards again, then try once more.';
       view.innerHTML = '<div class="card pop center" style="text-align:center" id="results">' + starsHTML(pct) +
         '<div class="bigscore" id="finalScore">' + score + '<span style="font-size:28px"> / ' + max + '</span></div>' +
@@ -349,6 +349,7 @@
     function tap() {
       if (lock) return; lock = true;
       var ok = this.getAttribute('data-id') === cur.id;
+      Net.add('speed', ok ? 5 : 0, ok);
       if (ok) { score++; streak++; if (streak > bestStreak) bestStreak = streak; this.classList.add('right'); }
       else { wrong++; streak = 0; this.classList.add('wrong'); var r = view.querySelector('.opt[data-id="' + cur.id + '"]'); if (r) r.classList.add('right'); }
       document.getElementById('spScore').textContent = score;
@@ -357,7 +358,7 @@
     }
     function end() {
       clearTimers();
-      var best = load('best_speed', null), isBest = best === null || score > best; if (isBest) save('best_speed', score);
+      var best = load('best_speed', null), isBest = best === null || score > best; if (isBest) save('best_speed', score); Net.round();
       view.innerHTML = '<div class="card pop" style="text-align:center" id="speedEnd"><span class="kicker">Time is up</span>' +
         '<div class="bigscore" id="speedScore">' + score + '</div><p style="font-weight:800;font-size:19px">signals named in ' + SECS + ' seconds</p>' +
         '<p class="lead" style="margin-top:6px">Longest streak: ' + bestStreak + ' · Misses: ' + wrong + '. ' + (isBest ? 'New best score!' : 'Your best: ' + best + '.') + '</p>' +
@@ -454,7 +455,7 @@
     }
     function pickAns() {
       if (answered) return; answered = true;
-      var ok = this.getAttribute('data-id') === cur.id; if (ok) score++;
+      var ok = this.getAttribute('data-id') === cur.id; if (ok) score++; Net.add('whistle', ok ? 10 : 0, ok);
       var bs = document.querySelectorAll('#wQuiz .opt');
       for (var i = 0; i < bs.length; i++) { bs[i].disabled = true; if (bs[i].getAttribute('data-id') === cur.id) bs[i].classList.add('right'); }
       if (!ok) this.classList.add('wrong');
@@ -464,13 +465,110 @@
       document.getElementById('wNext').onclick = function () {
         stopWhistle(); qi++;
         if (qi < order.length) return ask();
-        var best = load('best_whistle', null); if (best === null || score > best) save('best_whistle', score);
+        var best = load('best_whistle', null); if (best === null || score > best) save('best_whistle', score); Net.round();
         document.getElementById('wQuiz').innerHTML = '<div style="text-align:center" id="wEnd">' + starsHTML(score / order.length * 100) + '<div class="bigscore">' + score + '<span style="font-size:28px"> / ' + order.length + '</span></div><p style="font-weight:800;margin:6px 0 12px">' + (score === order.length ? 'Sharp ears! Every whistle matched.' : 'Play the cards again, then have another go.') + '</p><button class="btn primary big" id="wStart2">Play again</button></div>';
         document.getElementById('wStart2').onclick = function () { order = shuffle(W); qi = 0; score = 0; ask(); };
       };
     }
     draw();
   };
+
+
+  /* ---------- CLASS BOARD: name sign-in and live scores ---------- */
+  var API = String(window.API_URL || '').trim();
+  var ZERO = { score: 0, asked: 0, first: 0, bestStreak: 0, cases: 0, quiz: 0, speed: 0, whistle: 0 };
+  var N = load('net', null) || { name: '', solo: false, epoch: '' };
+  var nt = { streak: 0, busy: false, dirty: false, timer: null, off: 0, closed: false, deb: null, warned: false };
+  function zero() { for (var k in ZERO) N[k] = 0; nt.streak = 0; }
+  if (typeof N.score !== 'number') zero();
+  var meBtn = document.getElementById('meBtn'), signEl = document.getElementById('signin');
+  function call(method, body, qs) {
+    var o = { method: method, redirect: 'follow' };
+    if (method === 'POST') { o.headers = { 'Content-Type': 'text/plain;charset=utf-8' }; o.body = JSON.stringify(body); }
+    return fetch(API + (qs ? (API.indexOf('?') > -1 ? '&' : '?') + qs : ''), o).then(function (r) { return r.json(); });
+  }
+  function onBoard() { return !!(API && N.name && !N.solo); }
+  function clockTxt() {
+    if (!nt.timer || !nt.timer.started) return '';
+    if (nt.closed) return ' · Round over';
+    var left = Math.max(0, Math.round((nt.timer.expirationMs - (Date.now() + nt.off)) / 1000));
+    return ' · ⏱ ' + Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2);
+  }
+  function paintMe() {
+    if (!API) { meBtn.hidden = true; return; }
+    meBtn.hidden = false;
+    meBtn.textContent = onBoard() ? '👤 ' + N.name + ' · ' + N.score + ' pts' + clockTxt() : '👤 Sign in';
+  }
+  function state(r) {
+    if (!r) return;
+    if (r.now) nt.off = r.now - Date.now();
+    if (r.timer) {
+      var t = r.timer, was = nt.closed;
+      if (t.running && t.expirationMs && Date.now() + nt.off > t.expirationMs) t.running = false;
+      nt.timer = t; nt.closed = !!(t.started && !t.running);
+      if (nt.closed && !was && onBoard()) toast('Time is up! Look at the class board.');
+    }
+    if (r.epoch && onBoard() && String(r.epoch) !== String(N.epoch)) {
+      var fresh = N.epoch !== '';
+      N.epoch = String(r.epoch); zero(); save('net', N);
+      if (fresh) toast('New round! Your camp points start from 0.');
+      call('POST', { action: 'register', team: N.name }).catch(function () {});
+    }
+    paintMe();
+  }
+  function push() {
+    if (!onBoard()) return;
+    if (nt.busy) { nt.dirty = true; return; }
+    nt.busy = true; nt.dirty = false;
+    var b = { action: 'score', team: N.name, epoch: N.epoch }; for (var k in ZERO) b[k] = N[k];
+    call('POST', b).then(function (r) { nt.warned = false; state(r); }).catch(function () {
+      if (!nt.warned) { nt.warned = true; toast('No connection to the class board. Keep playing.'); } nt.dirty = true;
+    }).then(function () { nt.busy = false; if (nt.dirty) { clearTimeout(nt.deb); nt.deb = setTimeout(push, 1500); } });
+  }
+  var Net = {
+    add: function (kind, pts, first) {
+      if (!onBoard() || nt.closed) return;
+      N.asked++; if (first) { N.first++; nt.streak++; if (nt.streak > N.bestStreak) N.bestStreak = nt.streak; } else nt.streak = 0;
+      N.score += pts; N[kind] += pts; save('net', N); paintMe();
+      clearTimeout(nt.deb); nt.deb = setTimeout(push, 400);
+    },
+    round: function () { if (!onBoard() || nt.closed) return; N.cases++; save('net', N); clearTimeout(nt.deb); nt.deb = setTimeout(push, 400); }
+  };
+  function showSign() {
+    stopSpeech(); stopWhistle();
+    var inp = document.getElementById('siName'), msg = document.getElementById('siMsg'), list = document.getElementById('siList');
+    inp.value = N.name || ''; msg.textContent = ''; list.innerHTML = '';
+    document.getElementById('siSolo').textContent = N.name ? 'Cancel' : 'Play without the class board';
+    signEl.hidden = false; try { inp.focus(); } catch (e) {}
+    call('GET', null, 'action=names').then(function (r) {
+      if (!r || !r.names || !r.names.length) return;
+      list.innerHTML = '<p>Been here before? Tap your name:</p>' + r.names.map(function (n) { return '<button type="button" class="pill">' + esc(n) + '</button>'; }).join('');
+    }).catch(function () {});
+  }
+  function join(name) {
+    var msg = document.getElementById('siMsg'), btn = document.getElementById('siJoin');
+    name = String(name || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
+    if (!name) { msg.textContent = 'Type your name first.'; return; }
+    btn.disabled = true; msg.textContent = 'Joining…';
+    call('POST', { action: 'register', team: name }).then(function (r) {
+      btn.disabled = false;
+      if (!r || !r.ok) { msg.textContent = r && r.error === 'full' ? 'The class list is full. Ask your teacher.' : 'That did not work. Try again.'; return; }
+      N.name = r.me || name; N.solo = false; N.epoch = String(r.epoch || ''); zero();
+      if (r.saved) for (var k in ZERO) N[k] = Number(r.saved[k]) || 0;
+      save('net', N); signEl.hidden = true; state(r); toast('Welcome, ' + N.name + '! Your points go to the class board.');
+    }).catch(function () { btn.disabled = false; msg.textContent = 'No connection. Check the Wi-Fi and try again, or play without the board.'; });
+  }
+  if (API) {
+    document.getElementById('siForm').addEventListener('submit', function (e) { e.preventDefault(); join(document.getElementById('siName').value); });
+    document.getElementById('siList').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) join(b.textContent); });
+    document.getElementById('siSolo').addEventListener('click', function () { if (!N.name) { N.solo = true; save('net', N); } signEl.hidden = true; paintMe(); });
+    meBtn.addEventListener('click', showSign);
+    setInterval(paintMe, 1000);
+    setInterval(function () { if (onBoard() && !document.hidden && !nt.busy) call('GET').then(state).catch(function () {}); }, 10000);
+    if (onBoard()) call('GET').then(state).catch(function () {});
+    else if (!N.solo) showSign();
+  }
+  paintMe();
 
   document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) { var w = document.getElementById('leaderWrap'); if (w) w.classList.remove('is-fs'); } });
   window.addEventListener('pagehide', function () { stopSpeech(); stopWhistle(); });

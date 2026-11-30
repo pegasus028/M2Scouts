@@ -180,6 +180,19 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .pat small{color:var(--muted);font-size:12.5px;font-weight:700}
 .wmeans{font-weight:800;font-size:18px}
 @media(min-width:760px){.wlist{grid-template-columns:1fr 1fr}}
+.me-btn{min-height:40px;max-width:46vw;flex:0 1 auto;min-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 14px;border-radius:999px;border:2px solid var(--accent);background:var(--accent);color:var(--on-accent);font-weight:800;font-size:14px;margin-right:8px}
+@media (max-width:520px){.brand small{display:none}.brand b{font-size:17px}.brand{min-width:0;flex:0 1 auto}.top-in{gap:6px}.me-btn{font-size:13px;padding:6px 10px;margin-right:2px}}
+.signin{position:fixed;inset:0;z-index:20;background:rgba(15,29,22,.82);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.signin[hidden]{display:none}
+.signin-card{background:var(--surface);color:var(--text);border:3px solid var(--accent);border-radius:26px;padding:22px 20px;width:100%;max-width:440px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.signin-badge{font-size:44px;line-height:1}
+.signin-card h2{font-family:var(--display);font-size:30px;color:var(--head);margin:4px 0 6px}
+.signin-card form{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.signin-card input{min-height:56px;border-radius:16px;border:2px solid var(--ink);background:#fff;color:#16181C;font:inherit;font-size:20px;font-weight:800;text-align:center;padding:8px 12px;width:100%}
+.si-msg{min-height:22px;margin-top:8px;font-weight:800;color:var(--warn)}
+.si-list p{font-size:14px;color:var(--muted);margin:6px 0}
+.si-list .pill{border:2px solid var(--line);margin:3px;min-height:40px;font-size:15px;color:var(--text)}
+.si-solo{margin-top:12px;background:none;border:0;color:var(--link);font-weight:800;text-decoration:underline;min-height:44px}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#FFF8E7;border-radius:14px;padding:10px 16px;font-weight:700;font-size:15px;max-width:calc(100vw - 32px);z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
 .pop{animation:pop .28s ease-out}
@@ -196,6 +209,7 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
       <span><b>Hand Signals Camp</b><small>Girl Guides M2</small></span>
     </button>
     <span class="sp"></span>
+    <button class="me-btn" id="meBtn" hidden aria-label="Your name and camp points. Tap to change your name.">👤 Sign in</button>
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark colours" title="Light / dark"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </div></header>
   <main id="view" tabindex="-1"></main>
@@ -206,9 +220,20 @@ button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
     <button data-go="leader"><span aria-hidden="true">🙋‍♀️</span>Leader</button>
     <button data-go="whistle"><span aria-hidden="true">📣</span>Whistle</button>
   </nav>
+  <div class="signin" id="signin" hidden role="dialog" aria-modal="true" aria-labelledby="siTitle"><div class="signin-card">
+    <div class="signin-badge" aria-hidden="true">✋</div>
+    <h2 id="siTitle">Welcome to camp!</h2>
+    <p>Type your name or nickname. Your points will show on the class board.</p>
+    <form id="siForm"><input id="siName" type="text" maxlength="24" autocomplete="off" autocapitalize="words" placeholder="Your name" aria-label="Your name">
+    <button class="btn primary big" id="siJoin" type="submit">Join the class</button></form>
+    <p class="si-msg" id="siMsg" aria-live="polite"></p>
+    <div class="si-list" id="siList"></div>
+    <button class="si-solo" id="siSolo" type="button">Play without the class board</button>
+  </div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <audio id="player" preload="none"></audio>
 </div>
+<script src="config.js?v=1"></script>
 <script>
 /*__SIGNALS__*/
 </script>
