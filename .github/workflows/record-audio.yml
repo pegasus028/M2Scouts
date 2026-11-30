@@ -1,0 +1,25 @@
+name: Record Sonia audio
+on:
+  push:
+    branches: [main]
+    paths: ['tools/tts-list.json', 'tools/make-audio.py', '.github/workflows/record-audio.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install edge-tts
+      - run: python tools/make-audio.py
+      - name: Commit clips
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio
+          git diff --cached --quiet && echo "Nothing new to record" && exit 0
+          git commit -m "Record Sonia read-aloud clips"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
