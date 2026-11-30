@@ -73,7 +73,7 @@
  },
  {
   "file": "audio/video/s2_mem.mp3",
-  "text": "Remember: the circle draws everyone in."
+  "text": "Remember: the circle calls everyone in."
  },
  {
   "file": "audio/video/s3_q.mp3",
@@ -113,7 +113,7 @@
  },
  {
   "file": "audio/video/s4_mem.mp3",
-  "text": "Remember: two arms, like two rails. Line up between the rails."
+  "text": "Remember: two arms, like two rails. Stand one behind another, between the rails."
  },
  {
   "file": "audio/video/s5_q.mp3",
@@ -169,11 +169,11 @@
  },
  {
   "file": "audio/video/s7_means.mp3",
-  "text": "It means: go faster, or run."
+  "text": "It means: go faster. Do it more quickly."
  },
  {
   "file": "audio/video/s7_mem.mp3",
-  "text": "Remember: a pumping fist means pump your legs."
+  "text": "Remember: fist up and down, speed up."
  },
  {
   "file": "audio/video/s8_q.mp3",
@@ -201,11 +201,11 @@
  },
  {
   "file": "audio/video/m1.mp3",
-  "text": "Ready is still. Assemble circles."
+  "text": "In Ready, the hand is still. In Assemble, the hand moves in a circle."
  },
  {
   "file": "audio/video/m2.mp3",
-  "text": "An open hand means Ready. A fist means Hurry."
+  "text": "An open hand, straight up and still, means Ready. A fist, going up and down, means Hurry."
  },
  {
   "file": "audio/video/m3.mp3",
@@ -277,7 +277,7 @@
  },
  {
   "file": "audio/app/s7.mp3",
-  "text": "Hurry up. The leader makes a fist with her right hand at her shoulder. She pushes the fist straight up and brings it down, several times. It means: go faster, or run."
+  "text": "Hurry up. The leader makes a fist with her right hand at her shoulder. She pushes the fist straight up and brings it down, several times. It means: go faster. Do it more quickly."
  },
  {
   "file": "audio/app/s8.mp3",
@@ -289,15 +289,15 @@
  },
  {
   "file": "audio/app/w2.mp3",
-  "text": "Two long blasts. It means: Carry on, or move forward."
+  "text": "Two long blasts. It means: Carry on working, walking or moving."
  },
  {
   "file": "audio/app/w3.mp3",
-  "text": "Short and long, again and again. It means: Danger. Something has happened."
+  "text": "One short, one long, again and again. It means: Emergency. Danger."
  },
  {
   "file": "audio/app/w4.mp3",
-  "text": "Three short, one long. It means: Patrol leaders come to the leader."
+  "text": "Three short, one long, again and again. It means: Patrol leaders, come and get your orders."
  },
  {
   "file": "audio/app/w5.mp3",
